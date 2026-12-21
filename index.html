@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumpuni — Repair Shop Job Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">🔧 Kum<span>puni</span></div>
+    <input id="search" type="search" placeholder="Search ticket #, name, phone, device…">
+    <button class="primary" id="newBtn">+ New job</button>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <nav class="filters" id="filters"></nav>
+
+  <main class="list" id="list"></main>
+
+  <!-- New job / edit -->
+  <dialog id="jobDlg">
+    <form id="jobForm" method="dialog">
+      <h2 id="dlgTitle">New repair job</h2>
+      <div class="grid2">
+        <label>Customer name<input id="fName" required></label>
+        <label>Mobile no.<input id="fPhone" required pattern="09\d{9}" placeholder="09XXXXXXXXX"></label>
+        <label>Device type
+          <select id="fType"><option>Phone</option><option>Laptop</option><option>Tablet</option><option>Printer</option><option>Other</option></select>
+        </label>
+        <label>Brand / model<input id="fModel" required placeholder="e.g. Samsung A14"></label>
+      </div>
+      <label>Problem reported<textarea id="fProblem" rows="2" required placeholder="e.g. Cracked screen, touch not working"></textarea></label>
+      <fieldset>
+        <legend>Items left with the device</legend>
+        <div class="checks" id="fItems"></div>
+      </fieldset>
+      <label>Condition notes<input id="fCond" placeholder="e.g. scratches on back, dent at corner"></label>
+      <div class="grid2">
+        <label>Estimate (₱)<input id="fEst" type="number" min="0" step="50" value="0"></label>
+        <label>Deposit paid (₱)<input id="fDep" type="number" min="0" step="50" value="0"></label>
+      </div>
+      <div class="dlg-actions">
+        <button value="cancel" formnovalidate class="ghost">Cancel</button>
+        <button class="primary" id="saveJob" value="default">Save + print claim stub</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Detail -->
+  <dialog id="detailDlg">
+    <div id="detail"></div>
+    <div class="dlg-actions"><button class="ghost" id="closeDetail">Close</button></div>
+  </dialog>
+
+  <!-- Stub -->
+  <dialog id="stubDlg">
+    <pre id="stub"></pre>
+    <div class="dlg-actions">
+      <button class="ghost" id="copySms">Copy SMS</button>
+      <button class="primary" id="printStub">Print</button>
+      <button class="ghost" id="closeStub">Close</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <footer>Kumpuni · job tracker for small gadget repair shops · Made by John Francis · Data stays in this browser.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
